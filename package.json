@@ -1,0 +1,30 @@
+{
+  "name": "titulo-do-jogo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "TÍTULO DO JOGO: jogo de gestão de estabelecimento alimentício (MVP, Fase 0)",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "phaser": "^4.2.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

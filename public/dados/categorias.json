@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mesas",
+    "nome": "Mesas"
+  },
+  {
+    "id": "cadeiras",
+    "nome": "Cadeiras"
+  },
+  {
+    "id": "bancadas",
+    "nome": "Bancadas"
+  },
+  {
+    "id": "armarios",
+    "nome": "Armários"
+  },
+  {
+    "id": "geladeiras",
+    "nome": "Geladeiras"
+  },
+  {
+    "id": "fogoes",
+    "nome": "Fogões"
+  },
+  {
+    "id": "decoracoes",
+    "nome": "Decorações"
+  },
+  {
+    "id": "aparelhos-de-cozinha",
+    "nome": "Aparelhos de cozinha"
+  },
+  {
+    "id": "itens-de-suporte",
+    "nome": "Itens de suporte"
+  },
+  {
+    "id": "portas-janelas",
+    "nome": "Portas/Janelas"
+  },
+  {
+    "id": "paredes",
+    "nome": "Paredes"
+  },
+  {
+    "id": "pisos",
+    "nome": "Pisos"
+  }
+]

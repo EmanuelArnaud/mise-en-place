@@ -1,0 +1,38 @@
+import type { Contexto } from './iniciar';
+
+export function resumir(contexto: Contexto): string {
+  const { dados, save, persistente } = contexto;
+  const armazenamento = persistente ? 'persistente' : 'só em memória (não sobrevive ao recarregar)';
+  return (
+    `Dados carregados: ${dados.temas.length} temas, ${dados.menus.length} menus, ` +
+    `${dados.categorias.length} categorias. Sessão nº ${save.sessoes}, save ${armazenamento}.`
+  );
+}
+
+/** Publica o resultado da inicialização no HTML, para leitores de tela e testes. */
+export function publicarEstado(doc: Document, contexto: Contexto): void {
+  const elemento = doc.getElementById('estado');
+  if (!elemento) return;
+  elemento.textContent = resumir(contexto);
+  elemento.dataset['pronto'] = 'true';
+  elemento.dataset['temas'] = String(contexto.dados.temas.length);
+  elemento.dataset['menus'] = String(contexto.dados.menus.length);
+  elemento.dataset['sessoes'] = String(contexto.save.sessoes);
+  elemento.dataset['persistente'] = String(contexto.persistente);
+  elemento.dataset['origem'] = contexto.origemSave;
+}
+
+/** Mostra o erro na página (e no console), com a lista de problemas dos dados. */
+export function publicarErro(doc: Document, erro: unknown): void {
+  console.error(erro);
+  const estado = doc.getElementById('estado');
+  if (estado) {
+    estado.textContent = 'Falha ao iniciar.';
+    estado.dataset['pronto'] = 'false';
+  }
+  const caixa = doc.getElementById('erro');
+  if (caixa) {
+    caixa.hidden = false;
+    caixa.textContent = erro instanceof Error ? erro.message : String(erro);
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "oriental",
+    "nome": "Oriental"
+  },
+  {
+    "id": "modernista",
+    "nome": "Modernista"
+  },
+  {
+    "id": "intimista",
+    "nome": "Intimista"
+  },
+  {
+    "id": "arabe",
+    "nome": "Árabe"
+  },
+  {
+    "id": "frances",
+    "nome": "Francês"
+  }
+]
