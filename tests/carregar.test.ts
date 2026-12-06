@@ -59,7 +59,7 @@ describe('carregarDados', () => {
         ? {
             ok: true,
             status: 200,
-            json: async () => [{ id: 'x-1', temaId: 'x', entrada: 'a', pratoPrincipal: 'b', sobremesa: 'c' }],
+            json: async () => [{ id: 'x-1', temaId: 'x', entrada: 'a', pratoPrincipal: 'b', sobremesa: 'c', preco: 60, custoPorcao: 24 }],
           }
         : buscadorLocal(url);
     await expect(carregarDados('/', menuOrfao)).rejects.toThrow('tema inexistente "x"');

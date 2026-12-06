@@ -1,1 +1,161 @@
-[]
+[
+  {
+    "id": "mesa-madeira",
+    "nome": "Mesa de madeira",
+    "categoriaId": "mesas",
+    "gratuito": true,
+    "sprite": "table",
+    "colunas": 2,
+    "linhas": 1,
+    "custo": 120,
+    "funcao": "mesa"
+  },
+  {
+    "id": "mesa-toalha",
+    "nome": "Mesa com toalha",
+    "categoriaId": "mesas",
+    "gratuito": true,
+    "sprite": "tableCloth",
+    "colunas": 2,
+    "linhas": 1,
+    "custo": 160,
+    "funcao": "mesa"
+  },
+  {
+    "id": "mesa-redonda",
+    "nome": "Mesa redonda",
+    "categoriaId": "mesas",
+    "gratuito": true,
+    "sprite": "tableRound",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 90,
+    "funcao": "mesa"
+  },
+  {
+    "id": "cadeira-madeira",
+    "nome": "Cadeira de madeira",
+    "categoriaId": "cadeiras",
+    "gratuito": true,
+    "sprite": "chair",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 40,
+    "funcao": "assento"
+  },
+  {
+    "id": "cadeira-estofada",
+    "nome": "Cadeira estofada",
+    "categoriaId": "cadeiras",
+    "gratuito": true,
+    "sprite": "chairCushion",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 55,
+    "funcao": "assento"
+  },
+  {
+    "id": "banco-alto",
+    "nome": "Banco alto",
+    "categoriaId": "cadeiras",
+    "gratuito": true,
+    "sprite": "stoolBar",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 35,
+    "funcao": "assento"
+  },
+  {
+    "id": "bancada",
+    "nome": "Bancada",
+    "categoriaId": "bancadas",
+    "gratuito": true,
+    "sprite": "kitchenCabinet",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 80,
+    "funcao": "preparo"
+  },
+  {
+    "id": "balcao",
+    "nome": "Balcão",
+    "categoriaId": "bancadas",
+    "gratuito": true,
+    "sprite": "kitchenBar",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 100,
+    "funcao": "preparo"
+  },
+  {
+    "id": "pia",
+    "nome": "Pia",
+    "categoriaId": "bancadas",
+    "gratuito": true,
+    "sprite": "kitchenSink",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 150
+  },
+  {
+    "id": "armario",
+    "nome": "Armário",
+    "categoriaId": "armarios",
+    "gratuito": true,
+    "sprite": "bookcaseClosed",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 90
+  },
+  {
+    "id": "geladeira",
+    "nome": "Geladeira",
+    "categoriaId": "geladeiras",
+    "gratuito": true,
+    "sprite": "kitchenFridge",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 260
+  },
+  {
+    "id": "fogao",
+    "nome": "Fogão",
+    "categoriaId": "fogoes",
+    "gratuito": true,
+    "sprite": "kitchenStove",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 220,
+    "funcao": "fogao"
+  },
+  {
+    "id": "vaso-planta",
+    "nome": "Vaso de planta",
+    "categoriaId": "decoracoes",
+    "gratuito": true,
+    "sprite": "pottedPlant",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 30
+  },
+  {
+    "id": "luminaria-chao",
+    "nome": "Luminária de chão",
+    "categoriaId": "decoracoes",
+    "gratuito": true,
+    "sprite": "lampRoundFloor",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 45
+  },
+  {
+    "id": "lixeira",
+    "nome": "Lixeira",
+    "categoriaId": "itens-de-suporte",
+    "gratuito": true,
+    "sprite": "trashcan",
+    "colunas": 1,
+    "linhas": 1,
+    "custo": 25
+  }
+]

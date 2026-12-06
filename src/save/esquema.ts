@@ -1,10 +1,29 @@
 import { z } from 'zod';
-import { VERSAO_SAVE } from '../config/jogo';
+import { DINHEIRO_INICIAL, VERSAO_SAVE } from '../config/jogo';
+
+const ItemColocadoEsquema = z
+  .object({
+    id: z.number().int().min(1),
+    itemId: z.string().min(1),
+    coluna: z.number().int().min(0),
+    linha: z.number().int().min(0),
+    rotacao: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+  })
+  .strict();
+
+const DiaEsquema = z
+  .object({
+    numero: z.number().int().min(1),
+    papel: z.enum(['cozinha', 'salao']),
+    menusEscolhidos: z.array(z.string()).max(3),
+    estoque: z.record(z.string(), z.number().int().min(0)),
+  })
+  .strict();
 
 /**
  * Formato do save na versão atual. Ao mudar o formato: aumente VERSAO_SAVE,
  * ajuste este esquema e registre em MIGRACOES a função que converte a versão
- * anterior (ex.: MIGRACOES[1] converte um save v1 em v2).
+ * anterior (ex.: MIGRACOES[2] converte um save v2 em v3).
  */
 export const SaveEsquema = z
   .object({
@@ -12,6 +31,9 @@ export const SaveEsquema = z
     criadoEm: z.string().datetime(),
     atualizadoEm: z.string().datetime(),
     sessoes: z.number().int().min(0),
+    dinheiro: z.number().int().min(0),
+    sala: z.object({ itens: z.array(ItemColocadoEsquema), proximoId: z.number().int().min(1) }).strict(),
+    dia: DiaEsquema,
   })
   .strict();
 
@@ -26,12 +48,25 @@ export class ErroSave extends Error {
 
 export type Migracao = (anterior: Record<string, unknown>) => Record<string, unknown>;
 
-/** Migrações por versão de origem. Vazio enquanto só existe a versão 1. */
-export const MIGRACOES: Readonly<Record<number, Migracao>> = {};
+/** Migrações por versão de origem. */
+export const MIGRACOES: Readonly<Record<number, Migracao>> = {
+  // v1 -> v2: entram o dinheiro e a sala montada pelo jogador.
+  1: (anterior) => ({ ...anterior, dinheiro: DINHEIRO_INICIAL, sala: { itens: [], proximoId: 1 } }),
+  // v2 -> v3: entram o dia, a função do jogador, os menus escolhidos e o estoque de ingredientes.
+  2: (anterior) => ({ ...anterior, dia: { numero: 1, papel: 'salao', menusEscolhidos: [], estoque: {} } }),
+};
 
 export function criarSaveNovo(agora: Date): Save {
   const instante = agora.toISOString();
-  return { versao: VERSAO_SAVE, criadoEm: instante, atualizadoEm: instante, sessoes: 0 };
+  return {
+    versao: VERSAO_SAVE,
+    criadoEm: instante,
+    atualizadoEm: instante,
+    sessoes: 0,
+    dinheiro: DINHEIRO_INICIAL,
+    sala: { itens: [], proximoId: 1 },
+    dia: { numero: 1, papel: 'salao', menusEscolhidos: [], estoque: {} },
+  };
 }
 
 /** Leva um save de qualquer versão antiga até a versão atual, uma migração por vez. */

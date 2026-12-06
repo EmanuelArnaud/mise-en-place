@@ -46,6 +46,7 @@ export function validarReferencias(dados: DadosJogo): string[] {
     if (!categorias.has(item.categoriaId)) {
       problemas.push(`itens: "${item.id}" aponta para a categoria inexistente "${item.categoriaId}"`);
     }
+    if (item.subcategoriaId === undefined) continue;
     const sub = subcategorias.get(item.subcategoriaId);
     if (!sub) {
       problemas.push(`itens: "${item.id}" aponta para a subcategoria inexistente "${item.subcategoriaId}"`);

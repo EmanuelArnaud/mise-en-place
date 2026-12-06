@@ -28,6 +28,261 @@
         clip: rect(0 0 0 0);
         white-space: nowrap;
       }
+      /* Interface sobre o canvas, ancorada nas bordas da janela. */
+      #ui {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        font: 15px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #e9ebf2;
+      }
+      #ui > * {
+        pointer-events: auto;
+      }
+      #ui button {
+        font: inherit;
+        color: inherit;
+        background: #3a3f4f;
+        border: 1px solid #555b6e;
+        border-radius: 8px;
+        padding: 10px 14px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      #ui button[aria-pressed='true'],
+      #ui button.ativo {
+        background: #e8b04a;
+        border-color: #e8b04a;
+        color: #1b1b1f;
+      }
+      #ui button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      #hud {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 10px;
+        background: rgba(27, 27, 31, 0.88);
+        border-radius: 12px;
+      }
+      #hud-dinheiro {
+        margin-right: 6px;
+        font-weight: 700;
+        color: #e8b04a;
+      }
+      #catalogo {
+        box-sizing: border-box;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: 270px;
+        overflow-y: auto;
+        padding: 12px;
+        background: rgba(27, 27, 31, 0.92);
+        border-radius: 12px;
+      }
+      #catalogo[hidden] {
+        display: none;
+      }
+      #catalogo h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      #catalogo h3 {
+        margin: 12px 0 4px;
+        font-size: 13px;
+        color: #9aa0b0;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      #ui .item {
+        display: block;
+        width: 100%;
+        margin: 4px 0;
+        text-align: left;
+      }
+      #ui .item.caro {
+        opacity: 0.55;
+      }
+      #acoes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      #mensagem {
+        min-height: 2.8em;
+        margin: 10px 0 0;
+        color: #ffd9a0;
+      }
+      /* Dia de serviço: planejamento, barra do serviço, pedidos e resumo. */
+      #planejamento {
+        box-sizing: border-box;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: 270px;
+        overflow-y: auto;
+        padding: 12px;
+        background: rgba(27, 27, 31, 0.92);
+        border-radius: 12px;
+      }
+      #planejamento[hidden],
+      #servico-hud[hidden],
+      #pedidos[hidden],
+      #resumo[hidden] {
+        display: none;
+      }
+      #planejamento h2,
+      #pedidos h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      #planejamento h3 {
+        margin: 12px 0 4px;
+        font-size: 13px;
+        color: #9aa0b0;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      #papeis {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      #ui .menu {
+        display: block;
+        width: 100%;
+        margin: 3px 0;
+        padding: 6px 10px;
+        min-height: 36px;
+        text-align: left;
+        font-size: 12px;
+      }
+      #rodape-dia {
+        position: sticky;
+        bottom: -12px;
+        margin: 8px -12px -12px;
+        padding: 4px 12px 12px;
+        background: #1f2026;
+        border-top: 1px solid #3a3f4f;
+        border-radius: 0 0 12px 12px;
+      }
+      #rodape-dia h3 {
+        margin-top: 6px;
+      }
+      .compra {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .compra span {
+        flex: 1 0 100%;
+      }
+      .compra button {
+        flex: 1;
+      }
+      .compra button.caro {
+        opacity: 0.55;
+      }
+      #requisitos {
+        margin: 0 0 8px;
+        padding: 0;
+        list-style: none;
+        font-size: 13px;
+      }
+      #requisitos .ok {
+        color: #8fdc9a;
+      }
+      #requisitos .falta {
+        color: #ffb4a8;
+      }
+      #btn-comecar {
+        width: 100%;
+      }
+      #mensagem-dia {
+        min-height: 1.4em;
+        margin: 8px 0 0;
+        color: #ffd9a0;
+      }
+      #servico-hud {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 8px 14px;
+        background: rgba(27, 27, 31, 0.88);
+        border-radius: 12px;
+        white-space: nowrap;
+      }
+      #fase-servico {
+        font-weight: 700;
+        color: #e8b04a;
+      }
+      #pedidos {
+        box-sizing: border-box;
+        position: absolute;
+        top: 80px;
+        left: 12px;
+        width: 270px;
+        max-height: calc(100% - 100px);
+        overflow-y: auto;
+        padding: 12px;
+        background: rgba(27, 27, 31, 0.88);
+        border-radius: 12px;
+      }
+      #lista-pedidos {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13px;
+      }
+      #dica-papel {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: #ffd9a0;
+      }
+      #resumo {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.55);
+      }
+      #resumo-caixa {
+        box-sizing: border-box;
+        width: min(460px, 92%);
+        padding: 20px 22px;
+        background: #25272f;
+        border-radius: 14px;
+      }
+      #resumo-caixa h2 {
+        margin: 0 0 12px;
+      }
+      #resumo-caixa dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 14px;
+        margin: 0 0 16px;
+      }
+      #resumo-caixa dt {
+        color: #9aa0b0;
+      }
+      #resumo-caixa dd {
+        margin: 0;
+      }
       #erro {
         position: relative;
         margin: 0;
@@ -40,6 +295,7 @@
   </head>
   <body>
     <div id="jogo"></div>
+    <div id="ui"></div>
     <div id="estado" role="status" aria-live="polite" data-pronto="false">Carregando…</div>
     <pre id="erro" hidden></pre>
     <script type="module" src="/src/main.ts"></script>

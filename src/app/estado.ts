@@ -1,3 +1,4 @@
+import type { Celula } from '../core/isometrica';
 import type { Contexto } from './iniciar';
 
 export function resumir(contexto: Contexto): string {
@@ -35,4 +36,54 @@ export function publicarErro(doc: Document, erro: unknown): void {
     caixa.hidden = false;
     caixa.textContent = erro instanceof Error ? erro.message : String(erro);
   }
+}
+
+export interface ProgressoDia {
+  numero: number;
+  papel: string;
+  menus: number;
+  porcoes: number;
+}
+
+export interface ProgressoServico {
+  fase: string;
+  atendidos: number;
+  perdidos: number;
+  receita: number;
+  /** Onde o jogador pode clicar agora: [coluna, linha, tipo]. */
+  acoes: Array<[number, number, string]>;
+}
+
+export interface Progresso {
+  modo: string;
+  dinheiro: number;
+  itens: number;
+  personagem: Celula;
+  movendo: boolean;
+  mao?: string;
+  selecionado?: number;
+  dia: ProgressoDia;
+  servico?: ProgressoServico;
+}
+
+/** Publica o andamento do jogo no HTML, para testes automáticos e leitores de tela. */
+export function publicarProgresso(doc: Document, progresso: Progresso): void {
+  const elemento = doc.getElementById('estado');
+  if (!elemento) return;
+  elemento.dataset['modo'] = progresso.modo;
+  elemento.dataset['dinheiro'] = String(progresso.dinheiro);
+  elemento.dataset['itens'] = String(progresso.itens);
+  elemento.dataset['personagem'] = `${progresso.personagem.coluna},${progresso.personagem.linha}`;
+  elemento.dataset['movendo'] = String(progresso.movendo);
+  elemento.dataset['mao'] = progresso.mao ?? '';
+  elemento.dataset['selecionado'] = progresso.selecionado === undefined ? '' : String(progresso.selecionado);
+  elemento.dataset['dia'] = String(progresso.dia.numero);
+  elemento.dataset['papel'] = progresso.dia.papel;
+  elemento.dataset['menus'] = String(progresso.dia.menus);
+  elemento.dataset['porcoes'] = String(progresso.dia.porcoes);
+  elemento.dataset['fase'] = progresso.servico?.fase ?? '';
+  elemento.dataset['atendidos'] = String(progresso.servico?.atendidos ?? 0);
+  elemento.dataset['perdidos'] = String(progresso.servico?.perdidos ?? 0);
+  elemento.dataset['receita'] = String(progresso.servico?.receita ?? 0);
+  elemento.dataset['acoes'] = JSON.stringify(progresso.servico?.acoes ?? []);
 }
