@@ -23,8 +23,24 @@ export const SubcategoriaEsquema = z
   .object({ id, categoriaId: id, nome: texto, atributos: z.array(id) })
   .strict();
 
+/**
+ * Item que o jogador pode comprar e colocar na sala. "sprite" é o nome do arquivo em
+ * public/assets/kenney/furniture (sem ângulo nem extensão). "colunas" e "linhas" são o
+ * espaço ocupado na grade na rotação inicial; "custo" é em moeda do jogo (provisório).
+ * A subcategoria, que define os atributos, entra na Fase 3.
+ */
 export const ItemEsquema = z
-  .object({ id, nome: texto, categoriaId: id, subcategoriaId: id, gratuito: z.boolean() })
+  .object({
+    id,
+    nome: texto,
+    categoriaId: id,
+    subcategoriaId: id.optional(),
+    gratuito: z.boolean(),
+    sprite: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/, 'nome do arquivo do sprite, sem ângulo nem extensão'),
+    colunas: z.number().int().min(1).max(6),
+    linhas: z.number().int().min(1).max(6),
+    custo: z.number().int().min(0),
+  })
   .strict();
 
 /**

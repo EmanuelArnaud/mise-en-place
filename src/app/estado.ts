@@ -1,3 +1,4 @@
+import type { Celula } from '../core/isometrica';
 import type { Contexto } from './iniciar';
 
 export function resumir(contexto: Contexto): string {
@@ -35,4 +36,27 @@ export function publicarErro(doc: Document, erro: unknown): void {
     caixa.hidden = false;
     caixa.textContent = erro instanceof Error ? erro.message : String(erro);
   }
+}
+
+export interface Progresso {
+  modo: string;
+  dinheiro: number;
+  itens: number;
+  personagem: Celula;
+  movendo: boolean;
+  mao?: string;
+  selecionado?: number;
+}
+
+/** Publica o andamento do jogo no HTML, para testes automáticos e leitores de tela. */
+export function publicarProgresso(doc: Document, progresso: Progresso): void {
+  const elemento = doc.getElementById('estado');
+  if (!elemento) return;
+  elemento.dataset['modo'] = progresso.modo;
+  elemento.dataset['dinheiro'] = String(progresso.dinheiro);
+  elemento.dataset['itens'] = String(progresso.itens);
+  elemento.dataset['personagem'] = `${progresso.personagem.coluna},${progresso.personagem.linha}`;
+  elemento.dataset['movendo'] = String(progresso.movendo);
+  elemento.dataset['mao'] = progresso.mao ?? '';
+  elemento.dataset['selecionado'] = progresso.selecionado === undefined ? '' : String(progresso.selecionado);
 }

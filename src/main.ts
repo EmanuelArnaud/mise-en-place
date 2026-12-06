@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { publicarErro, publicarEstado } from './app/estado';
 import { iniciar } from './app/iniciar';
-import { CenaFundacao } from './cenas/CenaFundacao';
+import { CenaSalao } from './cenas/CenaSalao';
 
 async function principal(): Promise<void> {
   try {
@@ -14,7 +14,7 @@ async function principal(): Promise<void> {
       backgroundColor: '#1b1b1f',
       // RESIZE: o canvas ocupa a janela inteira; a cena enquadra a área segura 16:9.
       scale: { mode: Phaser.Scale.RESIZE, width: '100%', height: '100%' },
-      scene: [CenaFundacao],
+      scene: [CenaSalao],
       callbacks: {
         preBoot: (jogo: Phaser.Game) => {
           jogo.registry.set('contexto', contexto);

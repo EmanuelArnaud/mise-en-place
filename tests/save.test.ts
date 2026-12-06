@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DINHEIRO_INICIAL } from '../src/config/jogo';
 import { ArmazenamentoEmMemoria } from '../src/save/armazenamento';
 import { criarSaveNovo, ErroSave, migrarSave, SaveEsquema } from '../src/save/esquema';
 import { GerenciadorSave } from '../src/save/gerenciador';
@@ -42,6 +43,30 @@ describe('GerenciadorSave', () => {
     const { origem } = await new GerenciadorSave(armazenamento, relogio).carregar();
     expect(origem).toBe('recuperado');
     expect(await armazenamento.ler('save-corrompido')).toBe(invalido);
+  });
+
+  it('migra um save da versão 1 para a 2, mantendo as sessões e dando dinheiro inicial e sala vazia', async () => {
+    const armazenamento = new ArmazenamentoEmMemoria();
+    const v1 = { versao: 1, criadoEm: '2026-12-01T10:00:00.000Z', atualizadoEm: '2026-12-01T11:00:00.000Z', sessoes: 7 };
+    await armazenamento.gravar('save', JSON.stringify(v1));
+    const { save, origem } = await new GerenciadorSave(armazenamento, relogio).carregar();
+    expect(origem).toBe('existente');
+    expect(save.versao).toBe(2);
+    expect(save.sessoes).toBe(7);
+    expect(save.criadoEm).toBe(v1.criadoEm);
+    expect(save.dinheiro).toBe(DINHEIRO_INICIAL);
+    expect(save.sala).toEqual({ itens: [], proximoId: 1 });
+  });
+
+  it('guarda dinheiro e itens da sala entre aberturas', async () => {
+    const armazenamento = new ArmazenamentoEmMemoria();
+    const gerenciador = new GerenciadorSave(armazenamento, relogio);
+    const { save } = await gerenciador.carregar();
+    const alterado = { ...save, dinheiro: 640, sala: { itens: [{ id: 1, itemId: 'mesa-madeira', coluna: 3, linha: 2, rotacao: 1 as const }], proximoId: 2 } };
+    await gerenciador.salvar(alterado);
+    const { save: lido, origem } = await new GerenciadorSave(armazenamento, relogio).carregar();
+    expect(origem).toBe('existente');
+    expect(lido).toEqual(alterado);
   });
 
   it('grava um save que o esquema aceita', async () => {
