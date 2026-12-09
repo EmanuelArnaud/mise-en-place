@@ -60,6 +60,7 @@
         cursor: default;
       }
       #hud {
+        z-index: 2;
         position: absolute;
         top: 12px;
         left: 12px;
@@ -89,6 +90,13 @@
       }
       #catalogo[hidden] {
         display: none;
+      }
+      /* Janelas estreitas (celular): o painel desce para baixo do HUD e fica mais fino, para não cobrir os botões. */
+      @media (max-width: 760px) {
+        #catalogo {
+          top: 72px;
+          width: min(270px, 46vw);
+        }
       }
       #catalogo h2 {
         margin: 0 0 6px;

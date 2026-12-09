@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TELA_BASE } from '../src/config/jogo';
-import { calcularEnquadramento } from '../src/core/tela';
+import { calcularEnquadramento, calcularTamanhoDoCanvas, DENSIDADE_MAXIMA } from '../src/core/tela';
 
 describe('calcularEnquadramento', () => {
   it('não escala uma janela do tamanho da base', () => {
@@ -49,5 +49,41 @@ describe('calcularEnquadramento', () => {
   it('rejeita janelas sem tamanho', () => {
     expect(() => calcularEnquadramento({ largura: 0, altura: 720 })).toThrow(RangeError);
     expect(() => calcularEnquadramento({ largura: 1280, altura: Number.NaN })).toThrow(RangeError);
+  });
+});
+
+describe('calcularTamanhoDoCanvas', () => {
+  it('numa tela comum (densidade 1), o canvas tem o tamanho da janela', () => {
+    expect(calcularTamanhoDoCanvas({ largura: 1280, altura: 720 }, 1)).toEqual({ largura: 1280, altura: 720, zoom: 1, densidade: 1 });
+  });
+
+  it('numa tela retina (densidade 2), o canvas tem o dobro de pixels e o zoom o devolve ao tamanho da janela', () => {
+    const t = calcularTamanhoDoCanvas({ largura: 1000, altura: 600 }, 2);
+    expect(t).toEqual({ largura: 2000, altura: 1200, zoom: 0.5, densidade: 2 });
+    expect(t.largura * t.zoom).toBe(1000);
+    expect(t.altura * t.zoom).toBe(600);
+  });
+
+  it(`limita a densidade a ${DENSIDADE_MAXIMA}×, para não pesar em celulares de densidade 3`, () => {
+    const t = calcularTamanhoDoCanvas({ largura: 390, altura: 844 }, 3);
+    expect(t.densidade).toBe(DENSIDADE_MAXIMA);
+    expect(t.largura).toBe(780);
+  });
+
+  it('aceita densidade fracionária e arredonda os pixels', () => {
+    const t = calcularTamanhoDoCanvas({ largura: 1001, altura: 601 }, 1.5);
+    expect(t.densidade).toBe(1.5);
+    expect(t.largura).toBe(1502); // 1501,5 arredondado
+    expect(t.altura).toBe(902); // 901,5 arredondado
+  });
+
+  it('ignora densidades inválidas ou menores que 1', () => {
+    for (const ruim of [0, -2, 0.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(calcularTamanhoDoCanvas({ largura: 800, altura: 600 }, ruim).densidade).toBe(1);
+    }
+  });
+
+  it('rejeita janela sem tamanho', () => {
+    expect(() => calcularTamanhoDoCanvas({ largura: 0, altura: 600 }, 2)).toThrow(RangeError);
   });
 });

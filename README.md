@@ -64,8 +64,9 @@ Cloudflare Pages ou Netlify também servem: comando de build `npm run build`, pa
 
 Rodado no ambiente de desenvolvimento (Node 22, Phaser 4.2.1, Vite 7.3.8, Vitest 3.2.7, TypeScript 6.0.3):
 
-- `npm run typecheck` e `npm run build` passam; os 83 testes unitários passam (grade isométrica, busca de caminho, sala, economia da partida, migração do save, dados e catálogo).
-- Os 7 testes no navegador passam no Chromium: carga dos dados e save; comprar, recusar por falta de dinheiro e por lugar ocupado; mover; remover com reembolso; a sala persistir ao recarregar; o personagem andar, contornar itens e parar ao lado do item clicado; não construir sobre o personagem.
+- `npm run typecheck` e `npm run build` passam; os 89 testes unitários passam (grade isométrica, busca de caminho, sala, economia da partida, migração do save, dados e catálogo).
+- Os 12 testes no navegador passam no Chromium: carga dos dados e save; comprar, recusar por falta de dinheiro e por lugar ocupado; mover; remover com reembolso; a sala persistir ao recarregar; o personagem andar, contornar itens e parar ao lado do item clicado; não construir sobre o personagem.
+- **Telas de alta densidade e janelas de outros tamanhos** (testadas na revisão da Fase 1): o canvas usa pixels reais da tela, até 2× (retina e celulares), e acompanha o redimensionamento da janela; o clique acerta a célula em todos os tamanhos testados; em janelas estreitas o painel de itens fica abaixo do HUD e não cobre os botões.
 - O visual foi conferido por capturas de tela em 1280×720, com uma sala de 25 itens.
 - O JavaScript do jogo gasta cerca de 1,4 ms por quadro durante o movimento.
 
